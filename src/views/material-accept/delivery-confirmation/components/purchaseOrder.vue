@@ -94,7 +94,7 @@ const editableConfig = computed(() => ({
   mode: 'multiple',
   defaultEditAll: true,
   isColumnEditable: (column, row) => {
-    if (column.field === 'arrivalNum') return props.idName == 'pdbId'?row.confirmFlag == '0' : row.flag == '1'
+    if (column.field === 'arrivalNum') return props.name !== 'purchaseOrder' && row.flag == '1'
     return true
   },
 }))
@@ -107,6 +107,16 @@ function getList() {
   loading.value = true
   props.urlApi[`${props.name}List`](params).then(({ data }) => {
     tableData.value = data.list || []
+    if (props.name === 'purchaseOrder') {
+      for (const row of tableData.value) {
+        const { arrivalNum, deliverNum } = row
+        if (arrivalNum == null || arrivalNum === '') {
+          row.arrivalNum = deliverNum
+        } else if (deliverNum != null && deliverNum !== '') {
+          row.arrivalNum = Math.min(Number(arrivalNum), Number(deliverNum))
+        }
+      }
+    }
     total.value = data.total
   }).finally(() => {
     loading.value = false

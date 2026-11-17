@@ -156,14 +156,7 @@ export const columnsFun = async () => {
         title: "到货数量",
         minWidth: 180,
         type: 'number',
-        formatter: (row, column, cellValue) => cellValue != null ? Number(cellValue).toFixed(4) : '',
-        editProps: ({ column, props, row }) =>  ({
-          ...props,
-          min: 0.0001,
-          max: row.deliverNum,
-          precision: 4
-        }),
-        editRender: {name: 'el-input-number'}
+        formatter: (row, column, cellValue) => cellValue != null && cellValue !== '' ? Number(cellValue).toFixed(4) : '',
       },
       {
         field: "batchNo",
