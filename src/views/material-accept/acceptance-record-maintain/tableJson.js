@@ -163,7 +163,7 @@ export const columns = [
     slotName: 'comments',
   },
   {
-    field: "position",
+    field: "madeBrand",
     title: "产地/品牌",
     minWidth: 120,
     align: "center",
