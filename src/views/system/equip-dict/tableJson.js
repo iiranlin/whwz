@@ -9,7 +9,7 @@ export const columns = [
   },
   {
     field: "equipCode",
-    title: "设备编码",
+    title: "项目编码",
     minWidth: 160,
     align: "center",
     searchable: true,
@@ -17,7 +17,7 @@ export const columns = [
   },
   {
     field: "equipName",
-    title: "设备名称",
+    title: "项目名称",
     minWidth: 160,
     searchable: true,
     searchType: "input",
@@ -30,7 +30,7 @@ export const columns = [
   },
   {
     field: "equipType",
-    title: "设备类型",
+    title: "项目类型",
     minWidth: 160,
     searchable: true,
     searchType: "input",

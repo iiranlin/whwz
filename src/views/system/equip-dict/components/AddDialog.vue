@@ -1,22 +1,22 @@
 <template>
-  <ep-dialog :title="dialogType == 'create'?'新增设备字典':'修改设备字典'" iconTitle="form" v-model="visible" width="800px" top="5vh" append-to-body>
+  <ep-dialog :title="dialogType == 'create'?'新增项目定额':'修改项目定额'" iconTitle="form" v-model="visible" width="800px" top="5vh" append-to-body>
     <div class="sso-front-table-container">
       <el-form class="form-wrapper" :model="formData" :rules="rules" ref="elForm" :inline="true" label-width="120px"> 
         <div class="form-left flex1">
           <el-form-item label="年度：" prop="yearCode">
             <el-date-picker v-model="formData.yearCode" type="year" format="YYYY" value-format="YYYY" placeholder="请选择年度" :clearable="false" :disabled="dialogType != 'create'" />
           </el-form-item>
-          <el-form-item label="设备编码：" prop="equipCode">
-            <el-input v-model="formData.equipCode" :disabled="dialogType != 'create'" placeholder="请输入设备编码" />
+          <el-form-item label="项目编码：" prop="equipCode">
+            <el-input v-model="formData.equipCode" :disabled="dialogType != 'create'" placeholder="请输入项目编码" />
           </el-form-item>
-          <el-form-item label="设备名称：" prop="equipName">
-            <el-input v-model="formData.equipName" placeholder="请输入设备名称" />
+          <el-form-item label="项目名称：" prop="equipName">
+            <el-input v-model="formData.equipName" placeholder="请输入项目名称" />
           </el-form-item>
           <el-form-item label="定额（元）：" prop="quota">
             <el-input v-model="formData.quota" v-number-input.float="2" placeholder="请输入定额（元）" />
           </el-form-item>
-          <el-form-item label="设备类型：" prop="equipType">
-            <el-input v-model="formData.equipType" placeholder="请输入设备类型" />
+          <el-form-item label="项目类型：" prop="equipType">
+            <el-input v-model="formData.equipType" placeholder="请输入项目类型" />
           </el-form-item>
           <!-- 【2026-09 设备字典改造停用，如需恢复放开注释即可】简拼 -->
           <!-- <el-form-item label="简拼：" prop="equipSpell">
@@ -98,8 +98,8 @@ const data = reactive({
   },
   rules: {
     yearCode: [{ required: true, message: '请选择年度', trigger: ['blur', 'change'] }],
-    equipCode: [{ required: true, message: '请输入设备编码', trigger: 'blur' }],
-    equipName: [{ required: true, message: '请输入设备名称', trigger: 'blur' }],
+    equipCode: [{ required: true, message: '请输入项目编码', trigger: 'blur' }],
+    equipName: [{ required: true, message: '请输入项目名称', trigger: 'blur' }],
     quota: [{ required: true, message: '请输入定额（元）', trigger: 'blur' }],
     status: [{ required: true, message: '请选择是否启用', trigger: ['blur', 'change']}],
   },
