@@ -2,6 +2,17 @@ import { operationTypeArr } from '@/utils/dictionary'
 
 export const columns = [
   {
+    field: "operationType",
+    title: "业务类型",
+    minWidth: 140,
+    hideInTable: true,
+    searchable: true,
+    searchType: "select",
+    searchProps: {clearable: false},
+    requestOptions: async () => operationTypeArr,
+    optionsCacheKey: "refund-goods-maintain:operationType",
+  },
+  {
     field: "spdCode",
     title: "采购订单号",
     minWidth: 160,
@@ -46,17 +57,6 @@ export const columns = [
     hideInTable: true,
     searchable: false,
     searchType: "input",
-  },
-  {
-    field: "operationType",
-    title: "业务类型",
-    minWidth: 140,
-    hideInTable: true,
-    searchable: true,
-    searchType: "select",
-    searchProps: {clearable: false},
-    requestOptions: async () => operationTypeArr,
-    optionsCacheKey: "refund-goods-maintain:operationType",
   },
   {
     field: "matlUnit",
