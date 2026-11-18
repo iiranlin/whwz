@@ -100,9 +100,9 @@ function getList() {
   })
   inboundComprehensiveSearchStat(params).then(({ data }) => {
     summaryData.value = [
-      {label: '合计 数量：', value: data?.totalPuNum || 0},
-      {label: '购入金额：', value: data?.totalStkAmount || 0},
-      {label: '入库金额：', value: data?.totalStandardAmount || 0},
+      {label: '合计 数量：', value: Number(data?.totalPuNum || 0).toFixed(2)},
+      {label: '购入金额：', value: Number(data?.totalStkAmount || 0).toFixed(2)},
+      {label: '入库金额：', value: Number(data?.totalStandardAmount || 0).toFixed(2)},
       // {label: '料差合计：', value: data?.totalCurrentOutNum || 0},
     ]
   })

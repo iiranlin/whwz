@@ -94,8 +94,8 @@ function getList() {
     tableData.value = data.defaultDataList || []
     total.value = data.total
     summaryData.value = [
-      { label: '总金额：', value: data?.totalAmount || 0 },
-      { label: '总数量', value: data?.totalNum || 0 },
+      { label: '总金额：', value: Number(data?.totalAmount || 0).toFixed(2) },
+      { label: '总数量', value: Number(data?.totalNum || 0).toFixed(2) },
     ]
   }).finally(() => {
     loading.value = false

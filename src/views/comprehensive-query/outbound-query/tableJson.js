@@ -307,16 +307,19 @@ export const columns = async () => {
       field: "outNum",
       title: "数量",
       minWidth: 160,
+      type: 'amount',
     },
     {
       field: "price",
       title: "库存单价",
       minWidth: 160,
+      type: 'amount',
     },
     {
       field: "amount",
       title: "金额",
       minWidth: 160,
+      type: 'amount',
     },
 
     {
