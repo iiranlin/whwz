@@ -309,8 +309,8 @@ async function createRichColumns() {
       align: 'center',
     },
     {
-      field: 'idsCode',
-      title: '单台设备',
+      field: 'idsName',
+      title: '对应项目',
       showOverflowTooltip: true,
       searchable: true,
       searchType: 'input',

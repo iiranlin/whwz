@@ -60,7 +60,7 @@
               </el-form-item>
             </el-col>
             <el-col :span="6">
-              <el-form-item prop="idsCode" label="单台设备：">
+              <el-form-item prop="idsCode" label="对应项目：">
                 <el-select v-if="isFormShow" v-model="formData.idsCode" placeholder="请选择" clearable :disabled="isShow"
                   @change="handleidsChange">
                   <el-option v-for="dict in warehouseLists" :key="dict.id" :label="dict.equipName"
@@ -178,7 +178,7 @@ const tableData = ref([])
 const formData = ref({})
 const data = reactive({
   rules: {
-    idsCode: [{ required: true, message: '请选择单台设备', trigger: ['blur', 'change'] }],
+    idsCode: [{ required: true, message: '请选择对应项目', trigger: ['blur', 'change'] }],
     receiveName: [{ required: true, message: '请选择收料人', trigger: ['blur', 'change'] }],
   },
 })
@@ -364,7 +364,7 @@ const saveBtn = () => {
       }
       // 判断该单台设备年度下的定额与本年度的出库单金额进行比对，不强制卡控。
       if (currentYearAmount.value > quota.value) {
-        proxy.$modal.confirm(`${formData.value.idsName}设备出库金额已超出本年度定额，是否继续？`).then(() => {
+        proxy.$modal.confirm(`项目“${formData.value.idsName}”的出库金额已超出本年度定额，是否继续？`).then(() => {
           //校验
           proxy.$modal.loading()
           if (dialogType.value === 'create') {

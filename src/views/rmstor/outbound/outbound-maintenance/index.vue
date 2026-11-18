@@ -66,15 +66,52 @@ const queryParams = ref({
 //     return true
 // }
 
+let listRequestId = 0
+
 /** 查询列表 */
-function getList() {
+async function getList() {
+    const requestId = ++listRequestId
+    const { idsName, ...params } = queryParams.value
+    const keyword = idsName?.trim().toLowerCase()
     loading.value = true
-    rmstorInternalList(queryParams.value).then(({ data }) => {
-        tableData.value = data.list || []
-        total.value = data.total
-    }).finally(() => {
-        loading.value = false
-    })
+    try {
+        if (!keyword) {
+            const { data } = await rmstorInternalList(params)
+            if (requestId !== listRequestId) return
+            tableData.value = data.list || []
+            total.value = data.total
+            return
+        }
+
+        // 列表接口不按项目名称筛选，遍历其他条件命中的记录后再按名称分页。
+        const firstRow = (params.pageNum - 1) * params.pageSize
+        const pageRows = []
+        let matchedCount = 0
+        let scannedCount = 0
+        let pageNum = 1
+        let sourceTotal
+        do {
+            const { data } = await rmstorInternalList({ ...params, pageNum })
+            if (requestId !== listRequestId) return
+
+            const rows = data.list || []
+            if (!rows.length) break
+            sourceTotal = data.total
+            scannedCount += rows.length
+            pageNum++
+            for (const row of rows) {
+                if (!row.idsName?.toLowerCase().includes(keyword)) continue
+                if (matchedCount >= firstRow && pageRows.length < params.pageSize) {
+                    pageRows.push(row)
+                }
+                matchedCount++
+            }
+        } while (scannedCount < sourceTotal)
+        tableData.value = pageRows
+        total.value = matchedCount
+    } finally {
+        if (requestId === listRequestId) loading.value = false
+    }
 }
 const onSearch = (params, pageConfig) => {
     queryParams.value = { ...params, ...pageConfig }
