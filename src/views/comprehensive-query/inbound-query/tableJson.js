@@ -126,7 +126,6 @@ export const columns = async () => {
       title: "存货属性",
       minWidth: 160,
       type: "dict",
-      searchable: true,
       searchType: "select",
       requestOptions: async () => {
         try {
@@ -159,7 +158,6 @@ export const columns = async () => {
       minWidth: 160,
       type: 'dict',
       dict: ibSourceArr,
-      searchable: true,
       searchType: "select",
       searchSort: 16
     },
@@ -173,7 +171,6 @@ export const columns = async () => {
       title: "供货单号/采购订单号",
       minWidth: 160,
       hideInTable: true,
-      searchable: true,
       searchType: 'input',
       searchSort: 17
     },
