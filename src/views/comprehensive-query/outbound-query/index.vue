@@ -106,12 +106,9 @@ function getList() {
 const groupByFieldObj = {
   'outBoundPlant': ['plantName', 'outNum', 'amount'],
   'outBoundDepot': ['depotName', 'outNum', 'amount'],
-  'outBoundDept': ['deptName', 'outNum', 'amount'],
-  'outBoundTeam': ['teamName', 'outNum', 'amount'],
   'matl': ['matlName', 'outNum', 'amount'],
   'outBoundCode': ['obCode', 'outNum', 'amount'],
   'outBoundIds': ['idsCode', , 'outNum', 'amount'],
-  'outBoundIdd': ['iddCode', 'outNum', 'amount'],
 }
 
 /** 搜索按钮操作 */

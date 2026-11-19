@@ -136,20 +136,25 @@ export const columns = async () => {
       searchSort: 3
     },
     {
+      searchable: false,
+      hideInTable: true,
       field: "deptName",
       title: "车间",
       minWidth: 160,
     },
     {
+      hideInTable: true,
       field: "teamName",
       title: "班组",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 10
     },
     {
+      searchable: false,
+      hideInTable: true,
       field: "natureValueName",
       title: "支出项目",
       minWidth: 160,
@@ -190,10 +195,11 @@ export const columns = async () => {
     },
 
     {
+      hideInTable: true,
       field: "planCode",
       title: "电子请领单号",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 15
@@ -277,7 +283,7 @@ export const columns = async () => {
       minWidth: 160,
       dependsOn: ['idsCode',],
       hideInTable: true,
-      searchable: true,
+      searchable: false,
       searchType: 'select',
       searchSort: 12,
       async onDependencyChange({ form, changedField, setFieldValue, setFieldProps }) {
@@ -328,11 +334,12 @@ export const columns = async () => {
       minWidth: 160,
     },
     {
+      hideInTable: true,
       field: "stockAttr",
       title: "存货属性",
       minWidth: 160,
       type: "dict",
-      searchable: true,
+      searchable: false,
       searchType: "select",
       requestOptions: async () => {
         try {
@@ -347,86 +354,98 @@ export const columns = async () => {
       searchSort: 23
     },
      {
+      hideInTable: true,
       field: "jf",
       title: "借方",
-       searchable: true,
+       searchable: false,
        searchSort: 24,
     },
     {
+      searchable: false,
+      hideInTable: true,
       field: "dfkmcode",
       title: "贷方科目编号",
       searchSort: 25,
     },
 
     {
+      hideInTable: true,
       field: "subordinateSeqid",
       title: "成本预算项目",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 16
     },
 
     {
+      hideInTable: true,
       field: "templateName",
       title: "报账模板名称",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 17
     },
 
     {
+      hideInTable: true,
       field: "pleaseLeaduser",
       title: "请领人",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 18
     },
 
     {
+      hideInTable: true,
       field: "pickmatlName",
       title: "领料人",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 19
     },
 
     {
+      hideInTable: true,
       field: "carType",
       title: "车型",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 20
     },
 
     {
+      hideInTable: true,
       field: "trainsetName",
       title: "车组号",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 21
     },
     {
+      hideInTable: true,
       field: "trainNo",
       title: "车号",
       minWidth: 160,
-      searchable: true,
+      searchable: false,
       searchType: "input",
       align: 'center',
       searchSort: 22
     },
      {
+      searchable: false,
+      hideInTable: true,
       field: "xc",
       title: "修程名称",
       searchSort: 26,
@@ -441,6 +460,8 @@ export const columns = async () => {
 
 
     {
+      searchable: false,
+      hideInTable: true,
       field: "supUnitName",
       title: "报账信息",
       minWidth: 160,
@@ -457,12 +478,9 @@ export const columns = async () => {
         options: [
           { value: "outBoundPlant", label: "用料地区" },
           { value: "outBoundDepot", label: "仓库" },
-          { value: "outBoundDept", label: "车间" },
-          { value: "outBoundTeam", label: "班组" },
           { value: "matl", label: "物资" },
           { value: "outBoundCode", label: "出库单号" },
           { value: "outBoundIds", label: "单台设备" },
-          { value: "outBoundIdd", label: "设备部件" },
         ]
       }
     }
