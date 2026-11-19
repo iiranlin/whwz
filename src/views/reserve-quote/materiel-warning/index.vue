@@ -40,10 +40,16 @@ const toolbarConfig = {
 
     ]
 }
+const warningLabels = new Map([['1', '是'], ['0', '否']])
+
 const getList = async () => {
     loading.value = true
     normListPageWarning(queryParams.value).then(({ data }) => {
-        tableData.value = data.list || []
+        tableData.value = (data.list || []).map(row => ({
+            ...row,
+            warningHighNum: warningLabels.get(row.highWarning) ?? '',
+            warningLowNum: warningLabels.get(row.lowWarning) ?? '',
+        }))
         total.value = data.total
     }).finally(() => {
         loading.value = false
