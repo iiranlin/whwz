@@ -255,17 +255,17 @@ export const columns = async () => {
       searchType: 'select',
       searchSort: 8
     },
-    {
-      field: "obSource",
-      title: "出库单来源",
-      minWidth: 140,
-      type: 'dict',
-      dict: [{ label: '手工录入', value: '0' }, { label: '需求计划', value: '1' }, { label: '领料计划', value: '2' }],
-      hideInTable: false,
-      searchable: false,
-      searchType: 'select',
-      searchSort: 9
-    },
+    // {
+    //   field: "obSource",
+    //   title: "出库单来源",
+    //   minWidth: 140,
+    //   type: 'dict',
+    //   dict: [{ label: '手工录入', value: '0' }, { label: '需求计划', value: '1' }, { label: '领料计划', value: '2' }],
+    //   hideInTable: false,
+    //   searchable: false,
+    //   searchType: 'select',
+    //   searchSort: 9
+    // },
     {
       field: "idsCode",
       title: "设备",
