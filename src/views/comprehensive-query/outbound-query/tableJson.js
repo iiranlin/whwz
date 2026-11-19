@@ -322,7 +322,7 @@ export const columns = async () => {
       type: 'amount',
     },
     {
-      field: "amount",
+      field: "outAmount",
       title: "金额",
       minWidth: 160,
       type: 'amount',

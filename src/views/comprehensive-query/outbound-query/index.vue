@@ -104,11 +104,11 @@ function getList() {
 }
 
 const groupByFieldObj = {
-  'outBoundPlant': ['plantName', 'outNum', 'amount'],
-  'outBoundDepot': ['depotName', 'outNum', 'amount'],
-  'matl': ['matlName', 'outNum', 'amount'],
-  'outBoundCode': ['obCode', 'outNum', 'amount'],
-  'outBoundIds': ['idsCode', , 'outNum', 'amount'],
+  'outBoundPlant': ['plantName', 'outNum', 'outAmount'],
+  'outBoundDepot': ['depotName', 'outNum', 'outAmount'],
+  'matl': ['matlName', 'outNum', 'outAmount'],
+  'outBoundCode': ['obCode', 'outNum', 'outAmount'],
+  'outBoundIds': ['idsCode', , 'outNum', 'outAmount'],
 }
 
 /** 搜索按钮操作 */
