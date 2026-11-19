@@ -4,7 +4,7 @@
       <Breadcrumb class="breadcrumb-container" />
     </div>
     <div class="navbar-right">
-      <span class="navbar-login-date" v-if="loginDate">
+      <!-- <span class="navbar-login-date" v-if="loginDate">
         登录日期：
         <el-date-picker
           v-model="selectedDate"
@@ -18,7 +18,7 @@
           @visible-change="loadAvailableMonths"
           @change="onDateChange"
         />
-      </span>
+      </span> -->
       <el-dropdown trigger="click" @command="handleCommand">
         <span class="navbar-user">
           <span class="navbar-avatar" :class="{ 'is-long': avatarChar.length > 1 }">{{ avatarChar }}</span>
