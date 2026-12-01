@@ -2,6 +2,7 @@
 export const orderDetailConfig = [
   { field: 'smatlCode', title: '物资编号', minWidth: 140, align: 'left' },
   { field: 'smatlName', title: '物资名称', minWidth: 160, align: 'left' },
+  { field: 'matlCateName', title: '物资分类', minWidth: 160, align: 'left' },
   { field: 'smatlType', title: '规格型号/材质/图号', minWidth: 220, align: 'left' },
   { field: 'smatlUnit', title: '计量单位', minWidth: 100, align: 'left' },
   { field: 'madeBrand', title: '产地品牌', minWidth: 140, align: 'center' },

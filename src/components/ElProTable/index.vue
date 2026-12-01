@@ -33,6 +33,16 @@
             :value="opt.value"
           />
         </el-select>
+        <el-tree-select
+          v-else-if="col.searchType === 'treeSelect'"
+          v-model="searchForm[col.field]"
+          v-bind="col.searchProps"
+          :name="col.field"
+          placeholder="请选择"
+          clearable
+          filterable
+          style="width: 200px"
+        />
         <el-date-picker
           v-else-if="col.searchType === 'dateRange'"
           v-model="searchForm[col.field]"

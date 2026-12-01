@@ -165,7 +165,6 @@ const formData = ref(emptyForm())
 
 const rules = {
   suCode: [{ required: true, message: '请选择供应商！', trigger: 'change' }],
-  purcTypeCode: [{ required: true, message: '请选择采购方式', trigger: 'change' }],
   plantCode: [{ required: true, message: '请选择用料地区', trigger: 'change' }],
   taxFlag: [{ required: true, message: '请选择是否含税', trigger: 'change' }],
   taxRate: [{ required: true, message: '请选择税率', trigger: 'change' }],

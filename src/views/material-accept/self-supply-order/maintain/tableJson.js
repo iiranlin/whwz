@@ -1,4 +1,5 @@
 import { plantDictListAll } from '@/api/warehouse/plantDict'
+import { rmstatMatlcateTree } from '@/api/warehouse/rmstatMatlcate'
 import { dictCateList } from "@/api/system/common";
 // 供货单状态
 export const statusOptions = [
@@ -41,6 +42,7 @@ export const purcTypeOptions = async () => {
 }
 
 async function createRichColumns() {
+  const matlCateTree = rmstatMatlcateTree().then(({ data }) => data || []).catch(() => [])
   // 采购方式字典（异步获取）
   const purcTypeList = await purcTypeOptions()
   // 用料地区
@@ -122,6 +124,23 @@ async function createRichColumns() {
       hideInTable: true,
       searchable: true,
       searchType: 'input',
+    },
+    {
+      field: 'supMatlCode',
+      title: '物资分类',
+      hideInTable: true,
+      searchable: true,
+      searchType: 'treeSelect',
+      searchProps: {
+        data: await matlCateTree,
+        nodeKey: 'matlCateCode',
+        checkStrictly: true,
+        props: {
+          label: ({ matlCateCode, matlCateName }) =>
+            matlCateCode ? `${matlCateCode} ${matlCateName}` : matlCateName,
+          children: 'children',
+        },
+      },
     },
     {
       field: 'plantCode',
