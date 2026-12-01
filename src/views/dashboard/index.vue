@@ -41,15 +41,7 @@
     </div>
     <!-- 底部双栏 -->
     <div class="bottom-grid">
-      <div class="panel">
-        <div class="block-title">系统信息</div>
-        <div class="info-card">
-          <div class="info-item"><span class="label">系统名称</span><span class="value">物资管理信息系统</span></div>
-          <div class="info-item"><span class="label">当前版本</span><span class="value">V1.0</span></div>
-          <div class="info-item"><span class="label">登录账号</span><span class="value">{{ username }}</span></div>
-          <div class="info-item"><span class="label">所属单位</span><span class="value">{{ unitName }}</span></div>
-        </div>
-      </div>
+
       <div class="panel">
         <div class="block-title">通知公告</div>
         <div class="notice-card" v-loading="noticeLoading">
@@ -62,6 +54,24 @@
           </template>
         </div>
       </div>
+      <div class="panel">
+        <div class="block-title">操作说明</div>
+        <a class="guide-link" :href="guideUrl" :download="guideFilename">
+          <article class="guide-card">
+            <span class="guide-icon" aria-hidden="true">
+              <el-icon :size="24"><Document /></el-icon>
+            </span>
+            <div class="guide-text">
+              <h3 class="guide-name">物资管理信息系统用户操作说明</h3>
+              <span class="guide-format">Word · DOCX</span>
+            </div>
+            <span class="guide-action">
+              <el-icon aria-hidden="true"><Download /></el-icon>
+              下载
+            </span>
+          </article>
+        </a>
+      </div>
     </div>
 
     <notice-message ref="noticeMessageRef" />
@@ -71,11 +81,15 @@
 <script setup name="dashboard">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { Document, Download } from '@element-plus/icons-vue'
 import useUserStore from '@/store/modules/user'
 import usePermissionStore from '@/store/modules/permission'
 import { getCookie } from '@/utils/auth'
 import { noticePage, noticeDetail } from '@/api/base/notice'
 import NoticeMessage from '@/views/system/notice/components/noticeMessage'
+
+const guideFilename = '武汉武铁机辆装备有限公司物资管理信息系统用户操作说明.docx'
+const guideUrl = import.meta.env.BASE_URL + encodeURIComponent(guideFilename)
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -430,33 +444,80 @@ onMounted(() => {
   }
 }
 
-.info-card {
-  background: #fff;
-  border-radius: 10px;
-  border: 1px solid #e4e7ed;
-  padding: 6px 20px;
+.guide-link {
+  display: block;
   height: calc(100% - 47px);
-  box-sizing: border-box;
+  min-height: 100px;
+  border: 1px solid #e4e7ed;
+  border-radius: 10px;
+  background: #fff;
+  color: #303133;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
 
-  .info-item {
-    display: flex;
-    padding: 12px 0;
-    border-bottom: 1px solid #f0f2f5;
-    font-size: 13px;
+  &:hover,
+  &:focus-visible {
+    border-color: #2563eb;
+    background: #f8faff;
+  }
 
-    &:last-child {
-      border-bottom: none;
-    }
+  &:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+  }
+}
 
-    .label {
-      width: 90px;
-      color: #909399;
-      flex-shrink: 0;
-    }
+.guide-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 100%;
+  padding: 16px;
+}
 
-    .value {
-      color: #303133;
-    }
+.guide-icon {
+  display: grid;
+  flex: 0 0 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf1ff;
+  color: #1d4ed8;
+}
+
+.guide-text {
+  flex: 1 0 140px;
+}
+
+.guide-name {
+  margin: 0 0 4px;
+  color: #303133;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.guide-format {
+  color: #606266;
+  font-size: 12px;
+}
+
+.guide-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
   }
 }
 
