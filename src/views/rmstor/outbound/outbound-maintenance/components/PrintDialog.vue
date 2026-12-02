@@ -1,74 +1,86 @@
 <template>
-  <ep-dialog class="ep-dialog-list" title="打印" v-model="visible" width="1100px" top="5vh" append-to-body>
-    <div class="dialog-printMe" id="printMe">
-      <div v-for="item in tableData" :key="item.id" class="content-weapper">
-        <h1 class="printMe-h1">出库单</h1>
-        <div class="content-weapper-qc">
-          <qr-code-component :text="item.obCode" :size="80" />
-        </div>
-        <table cellpadding="10" cellspacing="0" width="100%">
-          <tbody>
-            <tr>
-              <td class="td" colspan="4" style="margin-left: 15px;">单位：{{ item.unitName }}</td>
-              <td class="td" colspan="4" style="margin-left: 15px;">领料部门：{{ item.teamName }}</td>
-              <td class="td" colspan="4" style="margin-left: 10px;">第：{{ item.obCode }}
-                &nbsp;&nbsp;号</td>
-            </tr>
-            <tr>
-              <td class="td" colspan="4" style="margin-left: 15px;">用料地区：{{ item.plantName }}</td>
-              <td class="td" colspan="4" style="margin-left: 15px;">单台设备：{{ item.idsName }}</td>
-              <td class="td" colspan="4" style="margin-left: 15px;">制单日期：{{ parseTime(new Date(), "{y}-{m}-{d}") }}
-              </td>
-            </tr>
-            <tr>
-              <td class="td" colspan="4">仓库：{{ item.depotName }}</td>
-              <!-- <td class="td" colspan="4">部件号：{{ item.iddCode }}</td> -->
-            </tr>
-          </tbody>
-        </table>
-        <div class="article__heading__table">
-          <table cellpadding="10" cellspacing="0" width="100%">
+  <ep-dialog v-model="visible" title="打印" width="580px" top="5vh" append-to-body>
+    <div v-if="!pages.length" class="print-status" role="status">
+      {{ loading ? '正在加载出库单…' : statusMessage }}
+    </div>
+    <div id="outbound-slip-print" ref="printArea" class="print-area">
+      <section v-for="(page, index) in pages" :key="index" class="outbound-slip">
+        <div class="slip-content">
+          <header class="slip-header">
+            <h1>出库单</h1>
+            <qr-code-component
+              v-if="page.order.obCode"
+              class="slip-qr"
+              :text="page.order.obCode"
+              :size="64"
+              :margin="4"
+              render-as="svg"
+            />
+            <div class="slip-heading">
+              <div>出库单号：{{ page.order.obCode }}</div>
+              <div>制单日期：{{ printDate }}</div>
+              <div v-if="page.count > 1">明细：{{ page.number }} / {{ page.count }}</div>
+            </div>
+          </header>
+
+          <dl class="slip-fields">
+            <div><dt>领料部门</dt><dd>{{ page.order.pleaseDeptName || page.order.deptName || page.order.teamName }}</dd></div>
+            <div><dt>物资编号</dt><dd>{{ page.detail.matlCode }}</dd></div>
+            <div><dt>用料地区</dt><dd>{{ page.order.plantName }}</dd></div>
+            <div><dt>仓库</dt><dd>{{ page.order.depotName }}</dd></div>
+            <div class="full-width"><dt>物资名称</dt><dd>{{ page.detail.matlName }}</dd></div>
+            <div class="full-width"><dt>规格型号</dt><dd>{{ page.detail.matlType }}</dd></div>
+            <div class="full-width"><dt>单位</dt><dd>{{ page.order.unitName }}</dd></div>
+            <div class="full-width"><dt>单台设备</dt><dd>{{ page.order.idsName }}</dd></div>
+          </dl>
+
+          <table class="slip-amounts">
             <thead>
               <tr>
-                <th class="th" v-for="(j, index) in printMatlTableJson" :key="j.key">{{ j.label }}</th>
+                <th scope="col">计量单位</th>
+                <th scope="col">数量</th>
+                <th scope="col">库存单价</th>
+                <th scope="col">金额</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(d, index) in item.rmstorOutBoundDtDTOList" :key="index" style="text-align: center;">
-                <td>{{ index + 1 }}</td>
-                <td>{{ d.matlCode }}</td>
-                <td>{{ `${d.matlName} ${d.matlType}` }}</td>
-                <td>{{ d.matlUnit }}</td>
-                <td>{{  d.outNum != null ? Number(d.outNum).toFixed(4) : '' }}</td>
-                <td>{{  d.price != null ? Number(d.price).toFixed(2) : '' }}</td>
-                <td>{{  d.outAmount != null ? Number(d.outAmount).toFixed(2) : '' }}</td>
-              </tr>
               <tr>
-                <td style="text-align: center;">备注</td>
-                <td colspan="4" style="text-align: left;">{{ item.comments }} </td>
-                <td style="text-align: right;">合计：</td>
-                <td style="text-align: center;">{{ sum(item.rmstorOutBoundDtDTOList).toFixed(2) }}</td>
+                <td>{{ page.detail.matlUnit }}</td>
+                <td>{{ formatNumber(page.detail.outNum, 4) }}</td>
+                <td>{{ formatNumber(page.detail.price, 2) }}</td>
+                <td>{{ formatNumber(page.detail.outAmount, 2) }}</td>
               </tr>
             </tbody>
           </table>
+
+          <div v-if="page.number === page.count" class="slip-summary">
+            <div>备注：{{ page.order.comments }}</div>
+            <div>单据合计：{{ page.total }}</div>
+          </div>
+
+          <footer class="slip-signatures">
+            <div>制单人：<span>{{ page.order.makerName }}</span></div>
+            <div>收料人：<span>{{ page.order.receiveName }}</span></div>
+            <div>发料人：<span>{{ page.order.noteName }}</span></div>
+          </footer>
         </div>
-        <table cellpadding="10" cellspacing="0" width="100%">
-          <tbody>
-            <tr>
-              <!-- <td class="td">请领人：{{ item.pleaseLeaduser }}</td> -->
-              <td class="td">制单人：{{ item.makerName }}</td>
-              <td class="td">发料人：{{ item.noteName }}</td>
-              <td class="td">收料人：{{ item.receiveName }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      </section>
     </div>
+
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false" class="cancel-btn"><svg-icon icon-class="cancel" />&nbsp;关闭</el-button>
-        <el-button type="primary" class="determine-btn" v-print="printSetting"><svg-icon
-            icon-class="determine" />&nbsp;打印</el-button>
+        <el-button class="cancel-btn" @click="visible = false">
+          <svg-icon icon-class="cancel" />&nbsp;关闭
+        </el-button>
+        <el-button
+          v-print="printSetting"
+          type="primary"
+          class="determine-btn"
+          :disabled="loading || !pages.length"
+          @click.capture="fitPrintPages"
+        >
+          <svg-icon icon-class="determine" />&nbsp;打印
+        </el-button>
       </div>
     </template>
   </ep-dialog>
@@ -76,98 +88,224 @@
 
 <script setup>
 import QrCodeComponent from '@/components/QrCodeComponent'
-import { printMatlTableJson } from "../tableJson"
 import { rmstorInternalprintList } from '@/api/rmstor/outbound-maintenance'
-const { proxy } = getCurrentInstance()
+import { parseTime } from '@/utils/generalMethod'
 
 const visible = ref(false)
-const tableData = ref([])
-const printSetting = ref({
-  id: 'printMe',
-  beforeOpenCallback(vue) {
-    vue.pringLoading = true
-  },
-  openCallback(vue) {
+const loading = ref(false)
+const statusMessage = ref('')
+const orders = ref([])
+const printArea = ref(null)
+const printDate = ref('')
+const printSetting = { id: 'outbound-slip-print', popTitle: '材料领用单' }
+let requestVersion = 0
 
-  },
-  closeCallback(vue) {
-    vue.pringLoading = false
-  }
-})
-const getRmstorInternalPrintList = (ids) => {
-  proxy.$modal.loading()
-  rmstorInternalprintList(ids).then(({ data }) => {
-    tableData.value = data || []
-  }).finally(() => {
-    proxy.$modal.closeLoading()
-  })
-}
-const sum = (items) => {
-  let amountSum = items.map((item => {
-    return item.outAmount
+const pages = computed(() => orders.value.flatMap(order => {
+  const details = order.rmstorOutBoundDtDTOList || []
+  const total = details.reduce((sum, detail) => sum + Number(detail.outAmount ?? 0), 0).toFixed(2)
+
+  return details.map((detail, index) => ({
+    order,
+    detail,
+    number: index + 1,
+    count: details.length,
+    total,
   }))
-  return amountSum?.reduce((a, b) =>
-    a + b, 0)
+}))
+
+function formatNumber(value, digits) {
+  return value == null || value === '' ? '' : Number(value).toFixed(digits)
 }
-// 显示弹框
-function show(ids) {
+
+function fitPrintPages() {
+  // 极长的字段按整联缩小，避免截断或额外占用一联纸。
+  for (const slip of printArea.value.children) {
+    const content = slip.firstElementChild
+    const style = getComputedStyle(slip)
+    const contentHeight = content.getBoundingClientRect().height
+    const availableHeight = parseFloat(style.minHeight) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)
+    const scale = Math.min(1, availableHeight / contentHeight)
+    content.style.setProperty('--print-scale', scale)
+  }
+}
+
+async function show(ids) {
+  const version = ++requestVersion
   visible.value = true
-  getRmstorInternalPrintList(ids)
+  loading.value = true
+  orders.value = []
+  printDate.value = parseTime(new Date(), '{y}-{m}-{d}')
+
+  try {
+    const { data } = await rmstorInternalprintList(ids)
+    if (version !== requestVersion) return
+
+    const orderPositions = new Map(ids.map((id, index) => [String(id), index]))
+    const positionOf = order => orderPositions.get(String(order.obmtId ?? order.id)) ?? ids.length
+    orders.value = (data || []).slice().sort((a, b) => positionOf(a) - positionOf(b))
+    statusMessage.value = '所选出库单没有可打印的物料明细。'
+  } catch {
+    if (version === requestVersion) statusMessage.value = '出库单加载失败，请关闭后重试。'
+  } finally {
+    if (version === requestVersion) loading.value = false
+  }
 }
-defineExpose({
-  show,
-})
+
+defineExpose({ show })
 </script>
-<style lang="scss" scoped>
-@media print {
-  @page {
-    margin: 0cm;
-  }
 
-  .content-weapper {
-    page-break-before: always;
-  }
+<style lang="scss" scoped>
+.print-status {
+  padding: 24px 0;
+  text-align: center;
 }
 
-.dialog-printMe {
-  width: 100%;
-  padding: 0 10px;
+.print-area {
+  max-height: 65vh;
   overflow: auto;
 }
 
-.printMe-h1 {
-  text-align: center;
-  padding-bottom: 20px;
+.outbound-slip {
+  box-sizing: border-box;
+  width: 120mm;
+  min-height: 93mm;
+  margin: 0 auto 12px;
+  padding: 5mm 9mm;
+  outline: 1px solid #ddd;
+  outline-offset: -1px;
+  background: #fff;
+  color: #000;
+  font-size: 9pt;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
-.content-weapper {
+.slip-header {
   position: relative;
+  min-height: 17mm;
+
+  h1 {
+    margin: 0 0 1mm;
+    text-align: center;
+    font-size: 15pt;
+    font-weight: 600;
+  }
 }
 
-:deep(.content-weapper-qc) {
+.slip-heading {
+  padding-right: 19mm;
+}
+
+.slip-qr {
   position: absolute;
-  right: 50px;
   top: 0;
+  right: 0;
 }
 
-.article__heading__table {
+.slip-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6mm 3mm;
+  margin: 1mm 0 2mm;
+
+  div {
+    display: flex;
+    align-items: baseline;
+    gap: 1mm;
+  }
+
+  dt {
+    flex: 0 0 15mm;
+  }
+
+  dd {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    border-bottom: 1px solid #000;
+  }
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.slip-amounts {
   width: 100%;
-  margin-top: 10px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
 
-  table {
-    border-top: 1px solid #000;
-    border-left: 1px solid #000;
+  th,
+  td {
+    width: 25%;
+    padding: 1mm;
+    border: 1px solid #000;
+  }
+}
 
-    .td {
-      width: 14%;
-    }
+.slip-summary,
+.slip-signatures {
+  display: grid;
+  gap: 2mm;
+  margin-top: 2mm;
+}
 
-    th,
-    td {
-      border-right: 1px solid #000;
-      border-bottom: 1px solid #000;
-      color: #000;
-    }
+.slip-summary {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32mm);
+
+  div:last-child {
+    text-align: right;
+  }
+}
+
+.slip-signatures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  span {
+    flex: 1;
+    min-width: 0;
+    border-bottom: 1px solid #000;
+  }
+}
+
+@media print {
+  @page outbound-material-slip {
+    size: 120mm 94mm;
+    margin: 0;
+  }
+
+  :global(html:has(> body > #outbound-slip-print)),
+  :global(body:has(> #outbound-slip-print)) {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .print-area {
+    page: outbound-material-slip;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .outbound-slip {
+    margin: 0;
+    outline: none;
+    break-inside: avoid;
+  }
+
+  .outbound-slip + .outbound-slip {
+    break-before: page;
+  }
+
+  .slip-content {
+    zoom: var(--print-scale, 1);
   }
 }
 </style>

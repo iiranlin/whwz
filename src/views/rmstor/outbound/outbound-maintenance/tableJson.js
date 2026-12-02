@@ -57,19 +57,6 @@ export const matlTableButtonJson = [
   { code: 'delete', name: '删除', type: 'inline' },
 ]
 
-// 打印字段
-export const printMatlTableJson = [
-  { isShow: true, fixed: false, type: '', key: 'typeIndex', prop: 'typeIndex', label: '序号', align: 'center', width: 50 },
-  { isShow: true, fixed: false, type: '', key: 'matlCode', prop: 'matlCode', label: '物资编号', align: 'center', width: 160 },
-  { isShow: true, fixed: false, type: '', key: 'matlName', prop: 'matlName', label: '物资名称/规格型号', align: 'center', width: 160 },
-  { isShow: true, fixed: false, type: '', key: 'matlUnit', prop: 'matlUnit', label: '单位', align: 'center', width: 160 },
-  { isShow: true, fixed: false, type: '', key: 'outNum', prop: 'outNum', label: '数量', align: 'center', width: 160 },
-  { isShow: true, fixed: false, type: '', key: 'price', prop: 'price', label: '库存单价', align: 'center', width: 160 },
-  { isShow: true, fixed: false, type: '', key: 'outAmount', prop: 'outAmount', label: '金额', align: 'center', width: 160 },
-]
-
-
-
 // 资源池发料单
 export const rmstorMatlTableJson = [
   { isShow: true, fixed: false, type: '', key: 'planCode', prop: 'planCode', label: '请领单编号', align: 'center', width: 160 },

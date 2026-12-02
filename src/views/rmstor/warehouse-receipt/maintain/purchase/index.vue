@@ -65,7 +65,7 @@ import detailDialog from "../components/newDetail.vue";
 import editDialog from "../components/newEdit.vue";
 import addInvoiceCodeDialog from "../components/addInvoiceCodeDialog.vue";
 import redReversalDialog from "../components/newRedReversalDialog.vue";
-import printDialog from "../components/printDialog";
+import printDialog from "./ReceiptPrintDialog.vue";
 import { selectPlantDict } from "@/api/warehouse/plantDict.js";
 import { getwarehouseByUserAndPlant } from "@/api/warehouse/warehouseDict.js"; // {plantCode: xx}
 import { getWarehousePartition } from "@/api/warehouse/partition.js"; // {depotCode: xx}
