@@ -85,7 +85,7 @@
                   placeholder="请输入" clearable />
                 <el-input-number v-else-if="col.type === 'inputNumber'"
                   v-model="scope.row[col.field]" :min="0" :max="9999999999"
-                  :precision="col.field === 'purNum' ? 4 : 2" controls-position="right" style="width: 100%" />
+                  :precision="4" controls-position="right" style="width: 100%" />
                 <span v-else-if="col.type === 'purAmount'">{{ formatAmount(scope.row) }}</span>
                 <span v-else>{{ scope.row[col.field] }}</span>
               </template>

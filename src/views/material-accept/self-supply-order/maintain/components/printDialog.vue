@@ -44,7 +44,7 @@
                 <td style="text-align: center;">{{ d.smatlType }}</td>
                 <td style="text-align: center;">{{ d.smatlUnit }}</td>
                 <td style="text-align: center;">{{ format4(d.purNum) }}</td>
-                <td style="text-align: center;">{{ format2(d.contPrice) }}</td>
+                <td style="text-align: center;">{{ format4(d.contPrice) }}</td>
                 <td style="text-align: center;">{{ format2(d.purAmount) }}</td>
                 <td style="text-align: center;">{{ d.comments }}</td>
               </tr>

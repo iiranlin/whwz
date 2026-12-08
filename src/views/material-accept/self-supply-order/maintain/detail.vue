@@ -47,8 +47,8 @@
               <template #default="{ row }">
                 <span v-if="col.field === 'smatlType'">{{ row.smatlType + (row.smatlRaw ? '/' + row.smatlRaw : '') + (row.smatlPcode ? '/' + row.smatlPcode : '') }}</span>
                 <span v-else-if="col.dict">{{ col.dict[row[col.field]] ?? row[col.field] }}</span>
-                <span v-else-if="col.field === 'purNum'">{{ format4(row[col.field]) }}</span>
-                <span v-else-if="['contPrice', 'purAmount', 'sharePrice', 'offsetRate'].includes(col.field)">{{ format2(row[col.field]) }}</span>
+                <span v-else-if="['purNum', 'contPrice'].includes(col.field)">{{ format4(row[col.field]) }}</span>
+                <span v-else-if="['purAmount', 'sharePrice', 'offsetRate'].includes(col.field)">{{ format2(row[col.field]) }}</span>
                 <span v-else>{{ row[col.field] }}</span>
               </template>
             </el-table-column>
