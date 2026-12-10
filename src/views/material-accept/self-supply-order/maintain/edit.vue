@@ -113,7 +113,7 @@ import { detailConfig } from './components/table-config'
 import { purcTypeOptions as fetchPurcTypeOptions, taxFlagOptions, planCycleOptions } from './tableJson'
 import { uploadHaders } from '@/utils/auth'
 import { supplierList } from '@/api/base/supplier'
-import { plantDictListAll } from '@/api/warehouse/plantDict'
+import { selectPlantDict } from '@/api/warehouse/plantDict'
 import {
   createPurchaseOrderMt,
   modifyPurchaseOrderMt,
@@ -212,7 +212,7 @@ function remoteMethod(query, force = false) {
 
 /** 获取下拉数据 */
 function getFormSelectList() {
-  plantDictListAll().then(({ data }) => {
+  selectPlantDict().then(({ data }) => {
     plantOptions.value = (data || []).map(item => ({ label: item.plantName, value: item.plantCode }))
   })
   // 采购方式字典（异步获取）

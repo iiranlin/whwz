@@ -1,4 +1,4 @@
-import { plantDictListAll } from '@/api/warehouse/plantDict'
+import { selectPlantDict } from '@/api/warehouse/plantDict'
 import { rmstatMatlcateTree } from '@/api/warehouse/rmstatMatlcate'
 import { dictCateList } from "@/api/system/common";
 // 供货单状态
@@ -48,7 +48,7 @@ async function createRichColumns() {
   // 用料地区
   let plantArr = []
   try {
-    const res = await plantDictListAll()
+    const res = await selectPlantDict()
     plantArr = (res.data || []).map(item => ({ ...item, label: item.plantName, value: item.plantCode }))
   } catch (e) {
     plantArr = []
