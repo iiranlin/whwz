@@ -70,9 +70,10 @@
           :on-success="handleUploadSuccess" style="display: inline-block">
           <el-button >模板导入</el-button>
         </el-upload>
+        <el-button :loading="exportingDetails" @click="exportDetails">明细导出</el-button>
       </div>
       <!-- 明细表格 -->
-      <div class="detail-table">
+      <div ref="detailTableRef" class="detail-table">
         <el-table :data="formData.details" border fit stripe height="100%" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="50" align="center" />
           <el-table-column type="index" label="序号" width="55" align="center" />
@@ -80,7 +81,7 @@
             <el-table-column :label="col.title" :min-width="col.minWidth" :align="col.align"
               header-align="center" show-overflow-tooltip>
               <template #default="scope">
-                <span v-if="col.type === 'smatlType'">{{ scope.row.smatlType + (scope.row.smatlRaw ? '/' + scope.row.smatlRaw : '') + (scope.row.smatlPcode ? '/' + scope.row.smatlPcode : '') }}</span>
+                <span v-if="col.type === 'smatlType'">{{ formatSpecification(scope.row) }}</span>
                 <el-input v-else-if="col.type === 'input'" v-model="scope.row[col.field]" maxlength="100"
                   placeholder="请输入" clearable />
                 <el-input-number v-else-if="col.type === 'inputNumber'"
@@ -109,6 +110,7 @@
 
 <script setup name="self-supply-order-maintain-edit">
 import { useRoute } from 'vue-router'
+import { saveAs } from 'file-saver'
 import { detailConfig } from './components/table-config'
 import { purcTypeOptions as fetchPurcTypeOptions, taxFlagOptions, planCycleOptions } from './tableJson'
 import { uploadHaders } from '@/utils/auth'
@@ -273,6 +275,63 @@ function handleUploadSuccess(res) {
     proxy.$modal.msgSuccess(res.message)
   } else {
     proxy.$modal.msgError(res.message)
+  }
+}
+
+const detailTableRef = ref(null)
+const exportingDetails = ref(false)
+
+function formatSpecification(row) {
+  return [row.smatlType ?? '', ...[row.smatlRaw, row.smatlPcode].filter(Boolean)].join('/')
+}
+
+async function exportDetails() {
+  const details = formData.value.details
+  if (!details.length) {
+    proxy.$modal.msgWarning('暂无明细可导出')
+    return
+  }
+
+  exportingDetails.value = true
+  try {
+    const activeElement = document.activeElement
+    if (activeElement instanceof HTMLInputElement && detailTableRef.value?.contains(activeElement)) {
+      activeElement.blur()
+    }
+    await nextTick()
+
+    const rows = details.map((row, index) => [
+      index + 1,
+      ...detailConfig.map(col => {
+        const value = row[col.field]
+        if (col.type === 'smatlType') return formatSpecification(row)
+        if (col.type === 'purAmount') return Number(formatAmount(row))
+        if (col.type === 'inputNumber') return value == null || value === '' ? null : Number(value)
+        return value == null ? null : String(value)
+      })
+    ])
+
+    const { default: ExcelJS } = await import('exceljs/dist/exceljs.min.js')
+    const workbook = new ExcelJS.Workbook()
+    const worksheet = workbook.addWorksheet('供货单明细')
+    worksheet.columns = [
+      { header: '序号', width: 8 },
+      ...detailConfig.map(col => ({
+        header: col.title,
+        width: Math.round(col.minWidth / 7),
+        style: col.type === 'inputNumber' ? { numFmt: '0.0000' }
+          : col.type === 'purAmount' ? { numFmt: '0.00' } : undefined
+      }))
+    ]
+    worksheet.addRows(rows)
+    const buffer = await workbook.xlsx.writeBuffer()
+    saveAs(new Blob([buffer], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    }), '自采供货单明细.xlsx')
+  } catch {
+    proxy.$modal.msgError('明细导出失败，请重试')
+  } finally {
+    exportingDetails.value = false
   }
 }
 
