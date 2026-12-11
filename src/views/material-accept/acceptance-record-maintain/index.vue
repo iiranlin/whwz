@@ -148,8 +148,12 @@ function getList() {
   const params = proxy.addDateRange(queryParams.value, queryParams.value.createTime, 'createTime')
   const paramsA = proxy.addDateRange(params, params.arrivalDate, 'arrivalDate')
   acceptanceRecordsList(paramsA).then(({ data }) => {
-    tableData.value = (data.list || []).map(a => {
-      return {...a, jointReceiverArr: [], suffixClose: false}
+    tableData.value = (data.list || []).map(item => {
+      const row = { ...item, jointReceiverArr: [], suffixClose: false }
+      if (typeof row.acceptanceLevel === 'string') {
+        row.acceptanceLevel = row.acceptanceLevel.replace(/^(\d+)\.0+$/, '$1')
+      }
+      return row
     })
     total.value = data.total
   }).finally(() => {
