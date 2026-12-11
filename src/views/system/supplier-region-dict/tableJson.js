@@ -43,5 +43,6 @@ export const toolbarConfig = {
   buttons: [
     {code: 'create', name: '新增', type: 'primary'},
     {code: 'modify', name: '修改', showInTop: false, showInRow: true},
+    {code: 'delete', name: '删除', showInTop: false, showInRow: true},
   ]
 }

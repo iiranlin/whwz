@@ -19,6 +19,15 @@ export function plantDictCreateModify (data, type) {
   })
 }
 
+// 删除单条供应用料地区字典
+export function plantDictDelete(id) {
+  return request({
+    url: `${VITE_APP_BASE_WAREHOUSE}/plantDict/deleteBatch`,
+    method: 'post',
+    data: { ids: [id] }
+  })
+}
+
 // 查询供应用料地区字典列表
 export function plantDictListAll(params) {
   return request({

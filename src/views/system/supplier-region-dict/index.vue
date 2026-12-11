@@ -22,7 +22,7 @@
       </splitpanes>
     </el-row>
 
-    <add-dialog ref="addDialog" :unitObj="unitData" @createSuccess="getList(); getUnitGetUnitList()"/>
+    <add-dialog ref="addDialog" :unitObj="unitData" :unit-options="unitOptions" @createSuccess="getList(); getUnitGetUnitList()"/>
   </div>
 </template>
 
@@ -33,7 +33,7 @@ import { columns, toolbarConfig } from "./tableJson"
 import AddDialog from "./components/AddDialog"
 import ElTrees from "@/components/elTrees"
 import { unitGetUnitList } from "@/api/system/unit"
-import { plantDictList } from '@/api/warehouse/plantDict'
+import { plantDictDelete, plantDictList } from '@/api/warehouse/plantDict'
 
 
 const { proxy } = getCurrentInstance()
@@ -43,6 +43,7 @@ const menuId = ref(proxy.$route.meta?.menuId)
 const tableData = ref([])
 const loading = ref(false)
 const treeLoading = ref(false)
+const deleting = ref(false)
 const idName = ref('id')
 const ids = ref([])
 const total = ref(0)
@@ -66,6 +67,23 @@ const data = reactive({
 
 const { queryParams, unitData, deptAssigndeptProp } = toRefs(data)
 
+const unitOptions = computed(() => {
+  const options = []
+  function collect(unit, railwayCode) {
+    options.push({
+      id: unit.deptCode || unit.id,
+      // 用部门字段区分选项，保存时继续使用所属单位编码。
+      unitCode: railwayCode,
+      unitName: unit.deptName || unit.unitName,
+      sysCode: unit.sysCode,
+      railwayCode
+    })
+    unit.children.forEach(child => collect(child, railwayCode))
+  }
+  deptAssignList.value?.forEach(unit => collect(unit, unit.unitCode))
+  return options
+})
+
 const resizeSplit = (val) => {
   resizeSplitData.value = val.event.x
 }
@@ -88,7 +106,7 @@ function handleNodeClick(data) {
 /** 查询角色列表 */
 function getList() {
   loading.value = true
-  plantDictList(proxy.addDateRange(queryParams.value, dateRange.value)).then(({ data }) => {
+  return plantDictList(proxy.addDateRange(queryParams.value, dateRange.value)).then(({ data }) => {
     tableData.value = data.list || []
     total.value = data.total
   }).finally(() => {
@@ -146,8 +164,25 @@ function onSelectionChange(rows) {
   ids.value = rows.map(item => item[idName.value])
 }
 
+async function handleDelete(row) {
+  if (deleting.value) return
+  deleting.value = true
+  try {
+    const confirmed = await proxy.$modal
+      .confirm(`确定删除地区“${row.plantName}”（${row.plantCode}）吗？`)
+      .then(() => true, () => false)
+    if (!confirmed) return
+
+    const { message } = await plantDictDelete(row.id)
+    proxy.$modal.msgSuccess(message)
+    await getList()
+  } finally {
+    deleting.value = false
+  }
+}
+
 const onAction = (payload) => {
-  const { code, row, selectedRows, files } = payload
+  const { code, row } = payload
   const eventObj = {
     // 新增
     create: () => {
@@ -157,8 +192,9 @@ const onAction = (payload) => {
     modify: () => {
       proxy.$refs["addDialog"].show('modify', row)
     },
+    delete: () => handleDelete(row),
   }
-  eventObj[code] && eventObj[code]()
+  return eventObj[code]?.()
 }
 
 getUnitGetUnitList()
